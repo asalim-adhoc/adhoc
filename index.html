@@ -17,10 +17,11 @@ body{display:flex;flex-direction:column;min-height:100dvh}
 .bar .t{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar .t small{font-weight:400;opacity:.72;font-size:11px;margin-inline-start:5px}
 .bar a{margin-inline-start:auto;color:#fff;font-size:12.5px;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:6px 10px;border-radius:9px;white-space:nowrap;flex:0 0 auto}
-.wrap{position:relative;flex:1 1 auto;min-height:0}
-iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#f4f5fa}
+.wrap{position:relative;flex:1 1 auto;min-height:0;display:flex}
+iframe{flex:1 1 auto;width:100%;height:100%;border:0;background:#f4f5fa;visibility:hidden}
+body.app-ready iframe{visibility:visible}
 .load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:#f4f5fa;color:#2b2350;z-index:2}
-.load.hide{display:none}
+body.app-ready .load{display:none}
 .spin{width:34px;height:34px;border-radius:50%;border:3px solid #d9d5ee;border-top-color:#e2553c;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 .load h2{margin:0;font-size:16px}
@@ -49,8 +50,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#f4f
 <div class="foot">التطبيق مش ظاهر؟ <a href="https://script.google.com/macros/s/AKfycbwWHaubFpy4RmK7dfXVJ03t2ntuqvdA0YK3RxITL9wKGNPB11tDyv35D1cihaGG1Xu1sw/exec" target="_blank" rel="noopener">افتحه في تاب جديد</a></div>
 <script>
 (function () {
-  var load = document.getElementById('load');
-  function ready() { load.classList.add('hide'); }
+  function ready() { document.body.classList.add('app-ready'); }
   window.addEventListener('message', function (e) { if (e && e.data === 'adhoc-app-ready') ready(); });
 })();
 </script>

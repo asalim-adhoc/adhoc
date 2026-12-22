@@ -2,28 +2,58 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>داشبورد الزيارات | ADHOC</title>
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://script.google.com">
 <style>
+*{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#f4f5fa;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
-.bar{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;background:#241b4d;color:#fff;box-sizing:border-box}
-.bar img{width:28px;height:28px;border-radius:7px;background:#fff;padding:2px;box-sizing:border-box}
-.bar .t{font-weight:700;font-size:14.5px;letter-spacing:-.2px}
-.bar .t small{font-weight:400;opacity:.75;font-size:11.5px;margin-inline-start:6px}
-.bar a{margin-inline-start:auto;color:#fff;font-size:12.5px;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:5px 11px;border-radius:9px}
-.bar a:hover{background:rgba(255,255,255,.12)}
-iframe{display:block;width:100%;height:calc(100% - 46px);border:0;background:#f4f5fa}
+body{display:flex;flex-direction:column;min-height:100dvh}
+.bar{display:flex;align-items:center;gap:10px;flex:0 0 auto;height:48px;padding:0 12px;background:#241b4d;color:#fff}
+.bar img{width:28px;height:28px;border-radius:7px;background:#fff;padding:2px;flex:0 0 auto}
+.bar .t{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .t small{font-weight:400;opacity:.72;font-size:11px;margin-inline-start:5px}
+.bar a{margin-inline-start:auto;color:#fff;font-size:12.5px;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:6px 10px;border-radius:9px;white-space:nowrap;flex:0 0 auto}
+.wrap{position:relative;flex:1 1 auto;min-height:0}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#f4f5fa}
+.load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:#f4f5fa;color:#2b2350;z-index:2}
+.load.hide{display:none}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid #d9d5ee;border-top-color:#e2553c;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.load h2{margin:0;font-size:16px}
+.load p{margin:0;font-size:13px;color:#6b6785;max-width:36ch;line-height:1.7}
+.btn{display:inline-block;background:#e2553c;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:11px 18px;border-radius:11px}
+.foot{flex:0 0 auto;padding:8px 12px;text-align:center;font-size:12px;color:#6b6785;background:#eef0f7;border-top:1px solid #e2e5f0}
+.foot a{color:#3b2f7a;font-weight:700;text-decoration:none}
+@media (max-width:480px){.bar .t small{display:none}.bar .t{font-size:13.5px}.bar a{font-size:11.5px;padding:6px 8px}}
 </style>
 </head>
 <body>
 <div class="bar">
   <img src="favicon-64.png" alt="">
-  <span class="t">داشبورد الزيارات <small>ADHOC</small></span>
+  <span class="t">داشبورد الزيارات<small>ADHOC</small></span>
   <a href="https://script.google.com/macros/s/AKfycbwWHaubFpy4RmK7dfXVJ03t2ntuqvdA0YK3RxITL9wKGNPB11tDyv35D1cihaGG1Xu1sw/exec" target="_blank" rel="noopener">فتح في تاب جديد</a>
 </div>
-<iframe src="https://script.google.com/macros/s/AKfycbwWHaubFpy4RmK7dfXVJ03t2ntuqvdA0YK3RxITL9wKGNPB11tDyv35D1cihaGG1Xu1sw/exec" title="داشبورد الزيارات" allow="clipboard-write; fullscreen"></iframe>
+<div class="wrap">
+  <div class="load" id="load">
+    <div class="spin"></div>
+    <h2>بنجهّز الداشبورد…</h2>
+    <p>لو المشهد ماتأخرش أكتر من كام ثانية، افتحه من الزر التالي مباشرة.</p>
+    <a class="btn" href="https://script.google.com/macros/s/AKfycbwWHaubFpy4RmK7dfXVJ03t2ntuqvdA0YK3RxITL9wKGNPB11tDyv35D1cihaGG1Xu1sw/exec" target="_blank" rel="noopener">افتح الداشبورد</a>
+  </div>
+  <iframe id="app" src="https://script.google.com/macros/s/AKfycbwWHaubFpy4RmK7dfXVJ03t2ntuqvdA0YK3RxITL9wKGNPB11tDyv35D1cihaGG1Xu1sw/exec" title="داشبورد الزيارات" allow="clipboard-write; fullscreen"></iframe>
+</div>
+<div class="foot">التطبيق مش ظاهر؟ <a href="https://script.google.com/macros/s/AKfycbwWHaubFpy4RmK7dfXVJ03t2ntuqvdA0YK3RxITL9wKGNPB11tDyv35D1cihaGG1Xu1sw/exec" target="_blank" rel="noopener">افتحه في تاب جديد</a></div>
+<script>
+(function () {
+  var load = document.getElementById('load');
+  function ready() { load.classList.add('hide'); }
+  window.addEventListener('message', function (e) { if (e && e.data === 'adhoc-app-ready') ready(); });
+  setTimeout(function () { if (!load.classList.contains('hide')) { ready(); } }, 20000);
+})();
+</script>
 </body>
 </html>

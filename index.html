@@ -52,7 +52,6 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#f4f
   var load = document.getElementById('load');
   function ready() { load.classList.add('hide'); }
   window.addEventListener('message', function (e) { if (e && e.data === 'adhoc-app-ready') ready(); });
-  setTimeout(function () { if (!load.classList.contains('hide')) { ready(); } }, 20000);
 })();
 </script>
 </body>
